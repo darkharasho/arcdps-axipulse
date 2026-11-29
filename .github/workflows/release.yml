@@ -13,7 +13,6 @@ on:
 jobs:
   discord:
     runs-on: ubuntu-latest
-    if: ${{ vars.DISCORD_WEBHOOK_URL != '' }}
     steps:
       - name: Resolve release fields
         id: rel
@@ -43,11 +42,12 @@ jobs:
           } >> "$GITHUB_OUTPUT"
       - name: Post to Discord
         env:
-          DISCORD_WEBHOOK_URL: ${{ vars.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           TAG: ${{ steps.rel.outputs.tag }}
           RELEASE_URL: ${{ steps.rel.outputs.url }}
           NOTES: ${{ steps.rel.outputs.body }}
         run: |
+          if [ -z "$DISCORD_WEBHOOK_URL" ]; then echo "::warning::DISCORD_WEBHOOK_URL secret not set; skipping the Discord post"; exit 0; fi
           payload=$(python3 <<'PYEOF'
           import json, os
 
