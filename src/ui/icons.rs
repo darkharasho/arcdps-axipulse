@@ -82,6 +82,33 @@ const BUNDLED_PNGS: &[(&str, &[u8])] = &[
     ("Warrior",      include_bytes!("../assets/classes/Warrior.png")),
     ("Weaver",       include_bytes!("../assets/classes/Weaver.png")),
     ("Willbender",   include_bytes!("../assets/classes/Willbender.png")),
+    // Boon / condition art (gw2-class-icons, see scripts/gen-boon-icons.sh).
+    ("buff:740",     include_bytes!("../assets/boons/might.png")),
+    ("buff:725",     include_bytes!("../assets/boons/fury.png")),
+    ("buff:1187",    include_bytes!("../assets/boons/quickness.png")),
+    ("buff:30328",   include_bytes!("../assets/boons/alacrity.png")),
+    ("buff:717",     include_bytes!("../assets/boons/protection.png")),
+    ("buff:718",     include_bytes!("../assets/boons/regeneration.png")),
+    ("buff:726",     include_bytes!("../assets/boons/vigor.png")),
+    ("buff:743",     include_bytes!("../assets/boons/aegis.png")),
+    ("buff:1122",    include_bytes!("../assets/boons/stability.png")),
+    ("buff:719",     include_bytes!("../assets/boons/swiftness.png")),
+    ("buff:26980",   include_bytes!("../assets/boons/resistance.png")),
+    ("buff:873",     include_bytes!("../assets/boons/resolution.png")),
+    ("buff:736",     include_bytes!("../assets/boons/bleeding.png")),
+    ("buff:737",     include_bytes!("../assets/boons/burning.png")),
+    ("buff:861",     include_bytes!("../assets/boons/confusion.png")),
+    ("buff:723",     include_bytes!("../assets/boons/poison.png")),
+    ("buff:19426",   include_bytes!("../assets/boons/torment.png")),
+    ("buff:720",     include_bytes!("../assets/boons/blind.png")),
+    ("buff:722",     include_bytes!("../assets/boons/chilled.png")),
+    ("buff:721",     include_bytes!("../assets/boons/crippled.png")),
+    ("buff:791",     include_bytes!("../assets/boons/fear.png")),
+    ("buff:727",     include_bytes!("../assets/boons/immobile.png")),
+    ("buff:26766",   include_bytes!("../assets/boons/slow.png")),
+    ("buff:27705",   include_bytes!("../assets/boons/taunt.png")),
+    ("buff:738",     include_bytes!("../assets/boons/vulnerability.png")),
+    ("buff:742",     include_bytes!("../assets/boons/weakness.png")),
 ];
 
 static BUNDLED: Lazy<Mutex<HashMap<&'static str, BundledState>>> =
@@ -97,6 +124,14 @@ static BUNDLED_PRELOAD: Lazy<Mutex<Vec<&'static str>>> = Lazy::new(|| {
 });
 
 enum BundledState { Failed, Ready { ptr: usize, aspect: f32 } }
+
+/// Bundled-asset key for a boon/condition buff ID, if we ship art for it.
+/// These take precedence over the catalog URL in `lookup`.
+fn bundled_buff_key(id: u32) -> Option<&'static str> {
+    BUNDLED_PNGS.iter().map(|(k, _)| *k).find(|k| {
+        k.strip_prefix("buff:").and_then(|n| n.parse::<u32>().ok()) == Some(id)
+    })
+}
 
 /// Look up an already-uploaded bundled asset. The actual upload
 /// happens incrementally inside `drain_pending`; this function is a
@@ -214,6 +249,11 @@ static CHAN: Lazy<Chan> = Lazy::new(|| {
 /// been uploaded; in the meantime kicks off a download/disk-load and
 /// returns `None` so the caller can fall back to a placeholder.
 pub fn lookup(fight: &FightData, key: IconKey) -> Option<IconHandle> {
+    // Bundled boon/condition art wins over any catalog URL, for both
+    // Buff and Skill keys (condition damage rows carry a buff ID).
+    if let Some(k) = bundled_buff_key(key.id) {
+        return lookup_bundled(k);
+    }
     {
         let cache = CACHE.lock().ok()?;
         if let Some(state) = cache.by_key.get(&key) {
