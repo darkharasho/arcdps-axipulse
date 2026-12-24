@@ -61,7 +61,7 @@ dependencies = [
 
 [[package]]
 name = "arcdps_axipulse"
-version = "0.5.7"
+version = "0.5.8"
 dependencies = [
  "arcdps",
  "axilog-api",
