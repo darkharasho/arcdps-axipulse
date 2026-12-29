@@ -96,8 +96,8 @@ checksum = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
 
 [[package]]
 name = "axilog-api"
-version = "1.28.0"
-source = "git+https://github.com/darkharasho/axilog.git?tag=v1.28.0#2d5f6a7ee18586745a60d4de69ae2b9f42945ac1"
+version = "1.29.0"
+source = "git+https://github.com/darkharasho/axilog.git?tag=v1.29.0#5d1ff5603e38e1a7ebd76405f90b3b7087430663"
 dependencies = [
  "axilog-core",
  "axilog-ei",
@@ -109,8 +109,8 @@ dependencies = [
 
 [[package]]
 name = "axilog-core"
-version = "1.28.0"
-source = "git+https://github.com/darkharasho/axilog.git?tag=v1.28.0#2d5f6a7ee18586745a60d4de69ae2b9f42945ac1"
+version = "1.29.0"
+source = "git+https://github.com/darkharasho/axilog.git?tag=v1.29.0#5d1ff5603e38e1a7ebd76405f90b3b7087430663"
 dependencies = [
  "axlog-format",
  "flate2",
@@ -120,8 +120,8 @@ dependencies = [
 
 [[package]]
 name = "axilog-ei"
-version = "1.28.0"
-source = "git+https://github.com/darkharasho/axilog.git?tag=v1.28.0#2d5f6a7ee18586745a60d4de69ae2b9f42945ac1"
+version = "1.29.0"
+source = "git+https://github.com/darkharasho/axilog.git?tag=v1.29.0#5d1ff5603e38e1a7ebd76405f90b3b7087430663"
 dependencies = [
  "axilog-core",
  "axilog-schema",
@@ -131,8 +131,8 @@ dependencies = [
 
 [[package]]
 name = "axilog-schema"
-version = "1.28.0"
-source = "git+https://github.com/darkharasho/axilog.git?tag=v1.28.0#2d5f6a7ee18586745a60d4de69ae2b9f42945ac1"
+version = "1.29.0"
+source = "git+https://github.com/darkharasho/axilog.git?tag=v1.29.0#5d1ff5603e38e1a7ebd76405f90b3b7087430663"
 dependencies = [
  "axilog-core",
  "serde",
@@ -141,8 +141,8 @@ dependencies = [
 
 [[package]]
 name = "axlog-format"
-version = "1.28.0"
-source = "git+https://github.com/darkharasho/axilog.git?tag=v1.28.0#2d5f6a7ee18586745a60d4de69ae2b9f42945ac1"
+version = "1.29.0"
+source = "git+https://github.com/darkharasho/axilog.git?tag=v1.29.0#5d1ff5603e38e1a7ebd76405f90b3b7087430663"
 dependencies = [
  "crc32c",
  "serde",

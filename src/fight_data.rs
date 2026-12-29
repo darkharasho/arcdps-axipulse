@@ -1086,6 +1086,18 @@ mod dist_to_com_tests {
     }
 }
 
+/// A skill's name as shown to the player.
+///
+/// Several skills can share one name: a Sigil of Fire proc and the
+/// engineer's flamethrower skill are both "Flame Blast". axilog tells those
+/// apart with a `variant_label`, shown as "Flame Blast (Sigil of Fire)".
+fn skill_display_name(name: &str, label: Option<&str>) -> String {
+    match label {
+        Some(label) => format!("{name} ({label})"),
+        None => name.to_owned(),
+    }
+}
+
 /// Joins a `(skill_id, total, hits, downed)` iterator against
 /// `catalogs.skills` to produce `SkillRow`s. Shared by all four of
 /// `PlayerData`'s per-skill distributions -- see `SkillRow`'s own doc
@@ -1098,7 +1110,9 @@ fn skill_rows(
         let entry = catalogs.skills.get(&skill_id);
         SkillRow {
             skill_id,
-            name: entry.map(|e| e.name.clone()).unwrap_or_default(),
+            name: entry
+                .map(|e| skill_display_name(&e.name, e.variant_label.as_deref()))
+                .unwrap_or_default(),
             icon: entry.and_then(|e| e.icon.clone()),
             total,
             hits,
@@ -1158,4 +1172,18 @@ fn require<'a, T>(block: &'a Option<T>, name: &str, coverage: &Coverage) -> &'a 
              the native report's shape no longer matches this projection's assumptions",
         )
     })
+}
+
+#[cfg(test)]
+mod skill_name_tests {
+    use super::*;
+
+    #[test]
+    fn a_labelled_skill_shows_its_label() {
+        assert_eq!(skill_display_name("Flame Blast", None), "Flame Blast");
+        assert_eq!(
+            skill_display_name("Flame Blast", Some("Sigil of Fire")),
+            "Flame Blast (Sigil of Fire)"
+        );
+    }
 }
